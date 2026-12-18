@@ -16,6 +16,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zv08zh93x3");
+</script>
 </head>
 <body>
 <style>
@@ -211,6 +218,7 @@ function doCut(hh){
   const g=h.g,{A,E}=ends(g),L=Math.hypot(E.x-A.x,E.y-A.y);
   rems.push({i:g.i,ang:Math.atan2(E.y-A.y,E.x-A.x),len:L*h.s,t:0});
   Object.assign(g,{state:'fall',x:E.x,y:E.y,vx:rnd(-40,40)*u,vy:-40*u,rot:0,rv:rnd(-1.6,1.6),y0:E.y,landF:(TR.r[g.i%2]+rnd(-.008,.008)*H)/H,tail:L*(1-h.s),va:0});
+  try{window.clarity&&clarity('event','cut')}catch(e){}
   if(grab&&grab.g===g)grab=null;done();ui();
 }
 function done(){if(!acted){acted=true;$('hint').classList.add('off')}}
@@ -329,7 +337,7 @@ function ui(){
   $('credit').textContent=t('credit');$('ttlA').textContent=t('title');$('ttlB').textContent=t('sub');$('ttlC').textContent=t('start');$('cOk').textContent=t('next');$('cK').textContent=t('unl');cv.setAttribute('aria-label',t('cv'));
   $('hint').textContent=left?t(matchMedia('(pointer:coarse)').matches?'hintT':'hint'):t('done');if(!left)$('hint').classList.remove('off');
 }
-function reveal(id){queue.push(id);if(!cardOpen)nextCard()}
+function reveal(id){try{window.clarity&&clarity('event','memory_'+id)}catch(e){}queue.push(id);if(!cardOpen)nextCard()}
 function fillCard(id){const m=byId[id],[ti,a,q]=m[lang],p=$('cP');p.innerHTML='';
   const gal=document.createElement('div');gal.className='gal n'+Math.min(m.img.length,6);
   for(const n of m.img){const i=new Image();i.src=A(`mem/${n}.webp`);i.alt=ti;i.title=lang==='uk'?'Збільшити':'Enlarge';i.onclick=()=>{$('lbI').src=i.src;$('lb').hidden=false};gal.append(i)}
