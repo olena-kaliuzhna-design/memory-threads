@@ -28,7 +28,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 .stage{position:fixed;inset:0}
 canvas{display:block;width:100%;height:100%;touch-action:none}
-.credit{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:14px;font-size:14px;color:#f6ecd8d9;text-shadow:0 1px 6px #000c;pointer-events:none}
+.credit{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:16px;display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.35;color:#f6ecd8cc;text-shadow:0 1px 5px #000d}
+.credit span{display:inline}.credit em{display:block;font-style:normal;opacity:.75}.credit div{white-space:nowrap}.credit a{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;color:#f6ecd8;opacity:.85}.credit a:hover{opacity:1;color:#fff}.credit a[hidden]{display:none}.credit svg{width:16px;height:16px;fill:currentColor}
 .tools{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:12px;display:flex;gap:8px;align-items:center}
 .tools button{height:44px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid #ffffff2e;background:#1a0f08b3;backdrop-filter:blur(6px);display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
 .tools button:hover{background:#2a180cd0;border-color:#e7b54a99}
@@ -42,13 +43,13 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .ttl span{display:block;max-width:22ch;margin:14px auto 0;font-size:17px;line-height:1.4;color:#fff3df;text-shadow:0 1px 6px #000}
 .ttl i{display:block;margin-top:26px;font-style:normal;font-size:14px;color:#f6cf74;animation:pl 1.8s ease-in-out infinite}
 @keyframes pl{50%{opacity:.4}}
-@media(max-width:560px){.tools .lbl{display:none}.credit{font-size:11px;bottom:24px}.hint{bottom:70px;font-size:13px}}
+@media(max-width:560px){.tools .lbl{display:none}.credit{font-size:11px;bottom:64px;left:50%;transform:translateX(-50%);text-align:center}.hint{bottom:100px;font-size:13px}}
 </style>
 <div class="stage" id="stage">
   <canvas id="cv" tabindex="0"></canvas>
   <div class="hint" id="hint"></div>
   <div class="ttl" id="ttl" hidden><div><b id="ttlA"></b><span id="ttlB"></span><i id="ttlC"></i></div></div>
-  <div class="credit" id="credit"></div>
+  <div class="credit"><div><span id="cr1"></span> <em id="cr2"></em></div><a id="lnk" target="_blank" rel="noopener" aria-label="LinkedIn" hidden><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></div>
   <div class="tools">
     <button id="bMode"></button>
     <button id="bSnd"></button>
@@ -90,8 +91,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 <script>
 {
 const TX={
- uk:{title:'Розблокуй спогади',sub:'Відріж дощик — і згадаєш шматочок свого дитинства',start:'Торкнись, щоб почати',tv:'Новорічний вогник',hint:'Клацни по нитці або коробці, щоб відрізати. Затисни пробіл або праву кнопку миші, щоб смикнути',hintT:'Торкнись нитки або коробки, щоб відрізати',credit:'Створено Калюжною Оленою',again:'Повісити знову',unl:'Спогад розблоковано',next:'Далі',ph:'Тут буде картинка з дитинства',snd:'Звук',cut:'Зараз ножиці. Перемкнути на руку',pl:'Зараз рука. Перемкнути на ножиці',lang:'EN',langL:'Switch to English',done:'Усі коробки відкриті. Повісь їх знову або натисни коробку на підлозі',cv:'Сцена гри. Стрілки вліво і вправо обирають ниточку, Enter смикає або відрізає її.'},
- en:{title:'Unlock memories',sub:'Cut the tinsel and remember a piece of your childhood',start:'Tap to begin',tv:'New Year Lights',hint:'Click a string or a box to cut it. Hold Space or right-click to pluck it',hintT:'Tap a string or a box to cut it',credit:'Created by Olena Kaliuzhna',again:'Hang again',unl:'Memory unlocked',next:'Next',ph:'A childhood picture goes here',snd:'Sound',cut:'Scissors now. Switch to hand',pl:'Hand now. Switch to scissors',lang:'УКР',langL:'Перемкнути на українську',done:'All boxes are open. Hang them again or tap a box on the floor',cv:'Game scene. Left and right arrows pick a string, Enter plucks or cuts it.'}
+ uk:{title:'Розблокуй спогади',sub:'Відріж дощик — і згадаєш шматочок свого дитинства',start:'Торкнись, щоб почати',tv:'Новорічний вогник',hint:'Клацни по нитці або коробці, щоб відрізати. Затисни пробіл або праву кнопку миші, щоб смикнути',hintT:'Торкнись нитки або коробки, щоб відрізати',cr1:'© 2026 Калюжна Олена',cr2:'Особистий некомерційний проєкт',again:'Повісити знову',unl:'Спогад розблоковано',next:'Далі',ph:'Тут буде картинка з дитинства',snd:'Звук',cut:'Зараз ножиці. Перемкнути на руку',pl:'Зараз рука. Перемкнути на ножиці',lang:'EN',langL:'Switch to English',done:'Усі коробки відкриті. Повісь їх знову або натисни коробку на підлозі',cv:'Сцена гри. Стрілки вліво і вправо обирають ниточку, Enter смикає або відрізає її.'},
+ en:{title:'Unlock memories',sub:'Cut the tinsel and remember a piece of your childhood',start:'Tap to begin',tv:'New Year Lights',hint:'Click a string or a box to cut it. Hold Space or right-click to pluck it',hintT:'Tap a string or a box to cut it',cr1:'© 2026 Olena Kaliuzhna',cr2:'Personal non-commercial project',again:'Hang again',unl:'Memory unlocked',next:'Next',ph:'A childhood picture goes here',snd:'Sound',cut:'Scissors now. Switch to hand',pl:'Hand now. Switch to scissors',lang:'УКР',langL:'Перемкнути на українську',done:'All boxes are open. Hang them again or tap a box on the floor',cv:'Game scene. Left and right arrows pick a string, Enter plucks or cuts it.'}
 };
 const MEM=[
  {id:'g1',img:['anketa1','anketa2'],uk:['Анкета','А памʼятаєш зошит-анкету, який передавали всьому класу? Улюблений колір, ким хочеш стати і хто тобі подобається.','Що ти писав у графі «Хто тобі подобається»?'],en:['The questionnaire','Remember the notebook questionnaire passed around the whole class? Favourite colour, dream job and who you liked.','What did you write under “Who do you like”?']},
@@ -127,6 +128,7 @@ function layout(n){
 const LS=1.35;
 const NOTES=[131,147,165,196,220,247,262,294,330,392,440,494,523,587,659];
 const IW=1671,IH=941;
+const LINKEDIN='';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),stage=$('stage'),card=$('card');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -151,7 +153,7 @@ function geo(){
   u=clamp(Math.min(W,H*1.7)/1150,.5,1.4);
   const ar=622/1066,port=W<H,tb=Math.min(by0+(port?835:885)*kc,H*.95),th=Math.min(tb-Math.max(by0+130*kc,H*.04),W*.92/ar),tw=th*ar;
   TR={x:(W-tw)/2,y:tb-th,w:tw,h:th,b:tb};const r2=Math.min(tb+H*.02,H-(W<560?75:18));TR.r=[r2-H*.05,r2];
-  TV={x:bx0+273*kc,y:by0+475*kc,w:164*kc,h:125*kc};TV.ok=TV.x>=4&&TV.w>=110;BW={x:bx0+120*kc,w:150*kc,h:150*kc*341/420,b:by0+630*kc};BW.y=BW.b-BW.h;$('ttl').hidden=introDone;
+  TV={x:bx0+273*kc,y:by0+475*kc,w:164*kc,h:125*kc};TV.ok=TV.x>=4&&TV.w>=110;BW={x:bx0+142*kc,w:88*kc,h:88*kc*341/420,b:by0+629*kc};BW.y=BW.b-BW.h;$('ttl').hidden=introDone;
   if(!HR.x){Object.assign(HR,idleR());Object.assign(HL,idleL());P.x=X(1000);P.y=Y(170)}
 }
 const idleL=()=>({x:X(250),y:H*.76}),idleR=()=>({x:X(1420),y:H*.72});
@@ -340,7 +342,7 @@ function ui(){
   $('bSnd').innerHTML=muted?ICON.off:ICON.on;$('bSnd').setAttribute('aria-label',t('snd'));$('bSnd').setAttribute('aria-pressed',!muted);$('bSnd').title=t('snd');
   $('bLang').textContent=t('lang');$('bLang').setAttribute('aria-label',t('langL'));$('bLang').title=t('langL');
   $('lNew').textContent=t('again');$('bNew').setAttribute('aria-label',t('again'));$('bNew').classList.toggle('glow',!left&&gifts.length>0);
-  $('credit').textContent=t('credit');$('ttlA').textContent=t('title');$('ttlB').textContent=t('sub');$('ttlC').textContent=t('start');$('cOk').textContent=t('next');$('cK').textContent=t('unl');cv.setAttribute('aria-label',t('cv'));
+  $('cr1').textContent=t('cr1');$('cr2').textContent=t('cr2');$('ttlA').textContent=t('title');$('ttlB').textContent=t('sub');$('ttlC').textContent=t('start');$('cOk').textContent=t('next');$('cK').textContent=t('unl');cv.setAttribute('aria-label',t('cv'));
   $('hint').textContent=left?t(matchMedia('(pointer:coarse)').matches?'hintT':'hint'):t('done');if(!left)$('hint').classList.remove('off');
 }
 function reveal(id){try{window.clarity&&clarity('event','memory_'+id)}catch(e){}queue.push(id);if(!cardOpen)nextCard()}
@@ -397,7 +399,7 @@ hot?.snapshot?.(()=>({v:6,lang,g:gifts.map(g=>({id:g.id,bx:g.bx,i:g.i,jx:g.jx,fy
 function start(d){
   geo();
   if(d&&d.v===6&&Array.isArray(d.g)&&d.g.length&&d.g.every(g=>byId[g.id]&&BOXES[g.bx])){gifts=d.g;layout(gifts.length);init(gifts);got=Array.isArray(d.got)?d.got.filter(id=>byId[id]):[];if(d.lang==='en'||d.lang==='uk')lang=d.lang;ui()}else newRound();
-  addEventListener('resize',geo);
+  addEventListener('resize',geo);if(LINKEDIN){$('lnk').href=LINKEDIN;$('lnk').hidden=false}
   setTimeout(done,14000);
   last=performance.now();requestAnimationFrame(frame);
 }
