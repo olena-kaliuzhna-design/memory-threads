@@ -1,5 +1,5 @@
 import base64,os,json
-os.chdir(os.path.dirname(os.path.abspath(__file__)));s=open('index.html').read()
+os.chdir(os.path.dirname(os.path.abspath(__file__)));s=open('game-dev.html').read()
 def uri(p):return 'data:image/webp;base64,'+base64.b64encode(open(p,'rb').read()).decode()
 assets={'bg':uri('bg.webp'),'tree':uri('tree.webp'),'bowl':uri('bowl.webp')}
 for f in os.listdir('boxes'):assets['boxes/'+f[:-5]]=uri('boxes/'+f)
@@ -21,4 +21,4 @@ a="function reveal(id){queue.push(id);";assert s.count(a)==1
 s=s.replace(a,"function reveal(id){try{window.clarity&&clarity('event','memory_'+id)}catch(e){}queue.push(id);")
 a="  if(grab&&grab.g===g)grab=null;done();ui();";assert s.count(a)==1
 s=s.replace(a,"  try{window.clarity&&clarity('event','cut')}catch(e){}\n"+a)
-open('index-standalone.html','w').write(s);print(os.path.getsize('index-standalone.html'))
+open('index.html','w').write(s);print(os.path.getsize('index.html'))
