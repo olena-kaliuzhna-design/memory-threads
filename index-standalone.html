@@ -63,9 +63,9 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .card[hidden]{display:none}
 .cbox{width:min(480px,calc(100% - 32px));max-height:calc(100% - 24px);overflow:auto;background:var(--card);color:#2a1a10;border-radius:20px;padding:22px 24px 24px;text-align:center;box-shadow:0 30px 80px #000a;border-top:12px solid var(--gold);animation:up .45s cubic-bezier(.2,1.4,.4,1) both}
 .ph{background:#fff;padding:10px 10px 34px;margin:0 auto 6px;width:min(380px,100%);transform:rotate(-2deg);box-shadow:0 8px 20px #0003;animation:dev 1s .2s both}
-.gal{display:grid;gap:8px;aspect-ratio:4/3;background:#fff}
-.gal.n2{grid-template-columns:1fr 1fr}.gal.n3{grid-template-columns:repeat(3,1fr)}.gal.n4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.gal.n5,.gal.n6{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
-.gal img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;min-height:0}
+.gal{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:8px;aspect-ratio:4/3;background:#fff}
+
+.gal img{flex:0 0 calc((100% - (var(--c) - 1) * 8px) / var(--c));height:calc((100% - (var(--r) - 1) * 8px) / var(--r));object-fit:contain;cursor:zoom-in;min-height:0;min-width:0}
 .lb{position:fixed;inset:0;z-index:9;background:#000d;display:grid;place-items:center;cursor:zoom-out}.lb[hidden]{display:none}
 .lb img{max-width:94vw;max-height:92vh;object-fit:contain;background:#fff;border-radius:6px}
 @keyframes dev{from{filter:brightness(2.2) sepia(1);opacity:0}}
@@ -96,7 +96,8 @@ const TX={
 };
 const MEM=[
  {id:'g1',img:['anketa1','anketa2'],uk:['Анкета','А памʼятаєш зошит-анкету, який передавали всьому класу? Улюблений колір, ким хочеш стати і хто тобі подобається.','Що ти писав у графі «Хто тобі подобається»?'],en:['The questionnaire','Remember the notebook questionnaire passed around the whole class? Favourite colour, dream job and who you liked.','What did you write under “Who do you like”?']},
- {id:'g2',img:['cherry','peach','kartoshka','fishset'],uk:['Святковий стіл','А памʼятаєш печиво «персики» з варенням усередині, тістечко «картопля» з горіхом зверху і мармеладні вишеньки в цукрі? А ще рибку-графин із чарками, яка стояла в серванті й виходила на свята.','А тобі було смачно?'],en:['Festive table','Remember “peach” cookies with jam inside, “potato” cakes topped with a walnut and sugared jelly cherries? And the fish decanter with tiny glasses that lived in the cabinet and came out for holidays.','Did you like the taste?']},
+ {id:'g2',img:['cherry','peach','kartoshka'],uk:['Святковий стіл','А памʼятаєш печиво «персики» з варенням усередині, тістечко «картопля» з горіхом зверху і мармеладні вишеньки в цукрі?','А тобі було смачно?'],en:['Festive table','Remember “peach” cookies with jam inside, “potato” cakes topped with a walnut and sugared jelly cherries?','Did you like the taste?']},
+ {id:'g30',img:['fishset'],uk:['Рибка в серванті','А памʼятаєш той сервант, де стояв красивий посуд, якого не можна було торкатися, бо він був тільки для особливих випадків? Мабуть, у кожній родині стояла така рибка-графин із чарками, але з неї жодного разу ніхто не пив.','А у вас теж була така рибка?'],en:['The fish in the cabinet','Remember the glass cabinet with beautiful dishes you weren’t allowed to touch, because they were only for special occasions? Almost every family had a fish decanter with tiny glasses, yet nobody ever drank from it.','Did your family have one too?']},
  {id:'g3',img:['yupi','kisil','mivina'],uk:['Магія з пакетика','А памʼятаєш, як Юпі сипали на долоню й злизували, кисіль їли ложкою, а мівіну гризли сухою?','А тобі було смачно?'],en:['Magic in a packet','Remember licking Yupi powder off your palm, eating kissel with a spoon and crunching dry Mivina?','Did you like the taste?']},
  {id:'g4',img:['bidon','seeds'],uk:['У бабусі на лавочці','А памʼятаєш бідончик, з яким ходили по молоко, і склянку насіння біля підʼїзду?','Скільки лушпиння лишалося під лавкою?'],en:['On grandma’s bench','Remember the little can for fresh milk and a glass of sunflower seeds by the entrance?','How many husks were left under the bench?']},
  {id:'g5',img:['aladdin','scrooge','ducktales','rescue','talespin'],uk:['Дісней у неділю','А памʼятаєш, як усією родиною дивилися Аладдіна, Качині історії, Чіпа і Дейла та Чудеса на віражах?','Який мультик ти чекав найбільше?'],en:['Disney on Sunday','Remember watching Aladdin, DuckTales, Chip ’n’ Dale Rescue Rangers and TaleSpin with the whole family?','Which cartoon did you wait for most?']},
@@ -363,7 +364,7 @@ function ui(){
 }
 function reveal(id){try{window.clarity&&clarity('event','memory_'+id)}catch(e){}queue.push(id);if(!cardOpen)nextCard()}
 function fillCard(id){const m=byId[id],[ti,a,q]=m[lang],p=$('cP');p.innerHTML='';
-  const gal=document.createElement('div');gal.className='gal n'+Math.min(m.img.length,6);
+  const gal=document.createElement('div');gal.className='gal';{const n=m.img.length,c=n<=3?n:n===4?2:n<=9?3:4;gal.style.setProperty('--c',c);gal.style.setProperty('--r',Math.ceil(n/c))}
   for(const n of m.img){const i=new Image();i.src=A(`mem/${n}.webp`);i.alt=ti;i.title=lang==='uk'?'Збільшити':'Enlarge';i.onclick=()=>{$('lbI').src=i.src;$('lb').hidden=false};gal.append(i)}
   p.append(gal);
   $('cN').textContent=ti;$('cD').textContent=a;$('cQ').textContent=q;card.dataset.id=id}
@@ -411,10 +412,10 @@ addEventListener('keyup',e=>{if(e.key===' '&&space){space=false;ui()}});
 addEventListener('blur',()=>{space=false;rbtn=false;ui()});
 
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({v:6,lang,g:gifts.map(g=>({id:g.id,bx:g.bx,i:g.i,jx:g.jx,fy:g.fy,sz:g.sz,ph:g.ph,f:g.f,state:g.state==='hang'?'hang':'land',op:g.state==='hang'?0:2,rev:1,lx:g.lx??g.x/W,lf:g.lf??g.landF??.9})),got}));
+hot?.snapshot?.(()=>({v:7,lang,g:gifts.map(g=>({id:g.id,bx:g.bx,i:g.i,jx:g.jx,fy:g.fy,sz:g.sz,ph:g.ph,f:g.f,state:g.state==='hang'?'hang':'land',op:g.state==='hang'?0:2,rev:1,lx:g.lx??g.x/W,lf:g.lf??g.landF??.9})),got}));
 function start(d){
   geo();
-  if(d&&d.v===6&&Array.isArray(d.g)&&d.g.length&&d.g.every(g=>byId[g.id]&&BOXES[g.bx])){gifts=d.g;layout(gifts.length);init(gifts);got=Array.isArray(d.got)?d.got.filter(id=>byId[id]):[];if(d.lang==='en'||d.lang==='uk')lang=d.lang;ui()}else newRound();
+  if(d&&d.v===7&&Array.isArray(d.g)&&d.g.length===MEM.length&&d.g.every(g=>byId[g.id]&&BOXES[g.bx])){gifts=d.g;layout(gifts.length);init(gifts);got=Array.isArray(d.got)?d.got.filter(id=>byId[id]):[];if(d.lang==='en'||d.lang==='uk')lang=d.lang;ui()}else newRound();
   addEventListener('resize',geo);if(LINKEDIN){$('lnk').href=LINKEDIN;$('lnk').hidden=false}
   setTimeout(done,14000);
   last=performance.now();requestAnimationFrame(frame);
